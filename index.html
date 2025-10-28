@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unidad 5: Power BI e Inteligencia Artificial - Johan Tapia PhD.</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #004aad;
+            --accent-gold: #ffd166;
+            --ai-purple: #8b5cf6;
+            --ai-cyan: #06b6d4;
+            --ai-pink: #ec4899;
+            --dark-bg: #0f172a;
+            --light-bg: #f8fafc;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-ai: linear-gradient(135deg, #8b5cf6 0%, #ec4899 50%, #06b6d4 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #1e293b;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            opacity: 0.05;
+        }
+
+        .animated-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(139, 92, 246, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 20%, rgba(6, 182, 212, 0.3) 0%, transparent 50%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Floating particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--ai-purple);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 20s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-100vh) translateX(50px); }
+        }
+        
+        /* Navbar - Glassmorphism */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 0.5rem 0;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.4rem;
+            background: var(--gradient-ai);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .navbar-nav .nav-link {
+            color: #475569 !important;
+            margin: 0 0.8rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-ai);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .navbar-nav .nav-link:hover::after {
+            width: 80%;
+        }
+        
+        /* Hero Section - Ultra Modern */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(139, 92, 246, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(6, 182, 212, 0.4) 0%, transparent 50%);
+            animation: heroGlow 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes heroGlow {
+            0% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #ffffff 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #cbd5e1;
+            font-weight: 300;
+        }
+
+        .ai-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(139, 92, 246, 0.2);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            color: #c4b5fd;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-3d-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            transform-style: preserve-3d;
+            transition: transform 0.3s ease;
+        }
+
+        .hero-3d-card:hover {
+            transform: translateY(-10px) rotateX(2deg);
+        }
+        
+        .linkedin-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .linkedin-badge:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
+        }
+        
+        .btn-hero {
+            background: var(--gradient-ai);
+            color: white;
+            border: none;
+            padding: 1.2rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-hero:hover::before {
+            left: 100%;
+        }
+        
+        .btn-hero:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(139, 92, 246, 0.6);
+            color: white;
+        }
+
+        /* Holographic Card Effect */
+        .holo-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .holo-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent 30%,
+                rgba(139, 92, 246, 0.1) 50%,
+                transparent 70%
+            );
+            transform: rotate(0deg);
+            transition: transform 0.6s;
+        }
+
+        .holo-card:hover::before {
+            transform: rotate(180deg);
+        }
+
+        .holo-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(139, 92, 246, 0.3);
+            border-color: rgba(139, 92, 246, 0.5);
+        }
+        
+        /* Section Styling */
+        section {
+            padding: 6rem 0;
+            position: relative;
+        }
+        
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: var(--gradient-ai);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 80px;
+            height: 5px;
+            background: var(--gradient-ai);
+            border-radius: 3px;
+        }
+
+        /* AI Feature Cards - Neon Glow */
+        .ai-feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            height: 100%;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 20px;
+            padding: 2px;
+            background: var(--gradient-ai);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .ai-feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .ai-feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(139, 92, 246, 0.3);
+        }
+
+        .ai-icon-box {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-ai);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
+            animation: float-icon 3s ease-in-out infinite;
+        }
+
+        @keyframes float-icon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .ai-icon-box i {
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        /* Video Embed Container - Modern */
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            border: 3px solid;
+            border-image: var(--gradient-ai) 1;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .video-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(139, 92, 246, 0.2);
+        }
+
+        /* Interactive Demo - Futuristic */
+        .demo-container {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-radius: 30px;
+            padding: 3rem;
+            border: 2px solid rgba(139, 92, 246, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .demo-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .ai-prompt-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(139, 92, 246, 0.3);
+            border-radius: 15px;
+            padding: 1.5rem;
+            color: white;
+            width: 100%;
+            font-size: 1.1rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .ai-prompt-input:focus {
+            outline: none;
+            border-color: var(--ai-purple);
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.5);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .ai-response-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(6, 182, 212, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            color: #cbd5e1;
+            min-height: 200px;
+            backdrop-filter: blur(10px);
+            margin-top: 1.5rem;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* Timeline - Modern */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--gradient-ai);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        .timeline-content {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            position: relative;
+            width: 45%;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 60px rgba(139, 92, 246, 0.3);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: auto;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            background: var(--gradient-ai);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.8);
+            z-index: 1;
+        }
+
+        /* Comparison Table - Futuristic */
+        .comparison-table {
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .comparison-table th {
+            background: var(--gradient-ai);
+            color: white;
+            padding: 1.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .comparison-table td {
+            padding: 1.5rem;
+            border-bottom: 1px solid #f1f5f9;
+            transition: background 0.3s ease;
+        }
+
+        .comparison-table tr:hover td {
+            background: #f8fafc;
+        }
+
+        /* Code Block - Cyberpunk */
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 2rem;
+            border-radius: 15px;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            border: 2px solid rgba(139, 92, 246, 0.3);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .code-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(139, 92, 246, 0.1) 50%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .code-header {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 0.8rem 1.5rem;
+            border-radius: 10px 10px 0 0;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(139, 92, 246, 0.3);
+        }
+
+        .copy-btn {
+            background: var(--gradient-ai);
+            color: white;
+            border: none;
+            padding: 0.4rem 1rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .copy-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(139, 92, 246, 0.4);
+        }
+
+        /* Callouts - Neon */
+        .callout {
+            border-left: 5px solid;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .callout:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .callout-ai {
+            border-left-color: var(--ai-purple);
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.05) 0%, white 100%);
+        }
+
+        .callout-success {
+            border-left-color: #10b981;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, white 100%);
+        }
+
+        .callout-warning {
+            border-left-color: #f59e0b;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.05) 0%, white 100%);
+        }
+
+        .callout-info {
+            border-left-color: #06b6d4;
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.05) 0%, white 100%);
+        }
+
+        /* Stats Counter - Animated */
+        .stat-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .stat-card:hover {
+            border-color: var(--ai-purple);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(139, 92, 246, 0.3);
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: var(--gradient-ai);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: #64748b;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        /* Quiz Section - Neon */
+        .quiz-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .question-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .question-card:hover {
+            border-color: var(--ai-purple);
+        }
+        
+        .question-card.correct {
+            border: 3px solid #10b981;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, white 100%);
+            box-shadow: 0 10px 40px rgba(16, 185, 129, 0.3);
+        }
+        
+        .question-card.incorrect {
+            border: 3px solid #ef4444;
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.05) 0%, white 100%);
+            box-shadow: 0 10px 40px rgba(239, 68, 68, 0.3);
+        }
+        
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+        }
+        
+        .option {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .option:hover {
+            background: #f1f5f9;
+            border-color: var(--ai-purple);
+            transform: translateX(10px);
+        }
+        
+        .option.selected {
+            background: var(--gradient-ai);
+            color: white;
+            border-color: var(--ai-purple);
+            box-shadow: 0 5px 20px rgba(139, 92, 246, 0.4);
+        }
+        
+        .option.correct {
+            background: #10b981;
+            color: white;
+            border-color: #10b981;
+        }
+        
+        .option.incorrect {
+            background: #ef4444;
+            color: white;
+            border-color: #ef4444;
+        }
+        
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+        
+        .quiz-score {
+            background: var(--gradient-ai);
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 2rem;
+            box-shadow: 0 20px 60px rgba(139, 92, 246, 0.4);
+        }
+        
+        .btn-quiz {
+            background: var(--gradient-ai);
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+        }
+        
+        .btn-quiz:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(139, 92, 246, 0.6);
+        }
+
+        /* Resource Links - Cards */
+        .resource-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 15px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .resource-link:hover {
+            transform: translateX(10px);
+            border-color: var(--ai-purple);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
+            color: inherit;
+        }
+
+        .resource-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-ai);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .resource-icon i {
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        /* Footer - Dark Mode */
+        footer {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #cbd5e1;
+            padding: 4rem 0 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--gradient-ai);
+        }
+        
+        footer a {
+            color: #a78bfa;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        footer a:hover {
+            color: #c4b5fd;
+            text-decoration: underline;
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--gradient-ai);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.5);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-10px) scale(1.1);
+            box-shadow: 0 15px 40px rgba(139, 92, 246, 0.7);
+        }
+        
+        .back-to-top.show {
+            display: flex;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .timeline::before {
+                left: 0;
+            }
+
+            .timeline-content {
+                width: 100%;
+                margin-left: 2rem !important;
+            }
+
+            .timeline-dot {
+                left: 0;
+                transform: translateX(0);
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg"></div>
+
+    <!-- Floating Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="bi bi-stars me-2"></i>AI Power BI
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#objetivos">Objetivos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#ai-features">Características IA</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#videos">Videos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#implementacion">Implementación</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#recursos">Recursos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#quiz">Quiz</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="hero-content">
+                        <div class="ai-badge">
+                            <i class="bi bi-cpu-fill"></i>
+                            <span>Powered by AI</span>
+                        </div>
+                        <h1>Power BI + Inteligencia Artificial</h1>
+                        <p class="subtitle">El futuro del análisis de datos: Machine Learning, insights automáticos y analítica predictiva</p>
+                        <div class="d-flex gap-3 align-items-center flex-wrap mb-4">
+                            <span><strong>Instructor:</strong> Johan Tapia PhD.</span>
+                            <a href="https://www.linkedin.com/in/johan-tapia-192183281/" target="_blank" class="linkedin-badge">
+                                <i class="bi bi-linkedin"></i>
+                                Conectar
+                            </a>
+                        </div>
+                        <button class="btn btn-hero" onclick="document.getElementById('objetivos').scrollIntoView({behavior: 'smooth'})">
+                            <i class="bi bi-rocket-takeoff me-2"></i>Explorar IA
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="hero-3d-card">
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <div class="stat-card">
+                                    <div class="stat-number" data-target="87">0</div>
+                                    <div class="stat-label">% Precisión IA</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="stat-card">
+                                    <div class="stat-number" data-target="10">0</div>
+                                    <div class="stat-label">x Más Rápido</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="stat-card">
+                                    <div class="stat-number" data-target="50">0</div>
+                                    <div class="stat-label">% Menos Errores</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="stat-card">
+                                    <div class="stat-number" data-target="95">0</div>
+                                    <div class="stat-label">% Satisfacción</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Objetivos -->
+    <section id="objetivos" class="bg-light">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Objetivos de Aprendizaje</h2>
+                <p class="text-muted mt-4 fs-5">Domina la IA en Power BI para análisis avanzado</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="holo-card text-center">
+                        <div class="ai-icon-box mx-auto">
+                            <i class="bi bi-lightbulb-fill"></i>
+                        </div>
+                        <h4 class="mb-3">Comprender IA en BI</h4>
+                        <p>Entender cómo la Inteligencia Artificial transforma el análisis de datos empresariales y la toma de decisiones</p>
+                    </div>
+                </div>
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="holo-card text-center">
+                        <div class="ai-icon-box mx-auto">
+                            <i class="bi bi-graph-up-arrow"></i>
+                        </div>
+                        <h4 class="mb-3">Usar Insights Automáticos</h4>
+                        <p>Aplicar Quick Insights, Analyze Feature y narrativas inteligentes generadas por IA</p>
+                    </div>
+                </div>
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="holo-card text-center">
+                        <div class="ai-icon-box mx-auto">
+                            <i class="bi bi-robot"></i>
+                        </div>
+                        <h4 class="mb-3">Implementar ML</h4>
+                        <p>Integrar modelos de Machine Learning para predicción, clasificación y detección de anomalías</p>
+                    </div>
+                </div>
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="holo-card text-center">
+                        <div class="ai-icon-box mx-auto">
+                            <i class="bi bi-chat-dots-fill"></i>
+                        </div>
+                        <h4 class="mb-3">Q&A Natural</h4>
+                        <p>Utilizar preguntas en lenguaje natural para consultar datos sin escribir código</p>
+                    </div>
+                </div>
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="500">
+                    <div class="holo-card text-center">
+                        <div class="ai-icon-box mx-auto">
+                            <i class="bi bi-bezier2"></i>
+                        </div>
+                        <h4 class="mb-3">Azure ML Integration</h4>
+                        <p>Conectar Power BI con Azure Machine Learning para modelos personalizados avanzados</p>
+                    </div>
+                </div>
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="600">
+                    <div class="holo-card text-center">
+                        <div class="ai-icon-box mx-auto">
+                            <i class="bi bi-eye-fill"></i>
+                        </div>
+                        <h4 class="mb-3">Visión Artificial</h4>
+                        <p>Integrar Computer Vision para análisis de imágenes y detección de objetos en dashboards</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Features -->
+    <section id="ai-features">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Características de IA en Power BI</h2>
+                <p class="text-muted mt-4 fs-5">Explora las capacidades impulsadas por Inteligencia Artificial</p>
+            </div>
+
+            <!-- Feature 1: Quick Insights -->
+            <div class="row align-items-center mb-5" data-aos="fade-right">
+                <div class="col-lg-6 mb-4">
+                    <div class="ai-feature-card">
+                        <h3 class="mb-4" style="color: var(--ai-purple);">
+                            <i class="bi bi-lightning-charge-fill me-2"></i>Quick Insights
+                        </h3>
+                        <p class="lead mb-4">Descubre patrones ocultos automáticamente con algoritmos de Machine Learning que analizan tus datos en segundos.</p>
+                        
+                        <h5 class="mb-3">¿Cómo funciona?</h5>
+                        <ul class="mb-4">
+                            <li>Análisis automático de datasets completos</li>
+                            <li>Detección de outliers y anomalías</li>
+                            <li>Identificación de tendencias y correlaciones</li>
+                            <li>Generación de visualizaciones sugeridas</li>
+                        </ul>
+
+                        <h5 class="mb-3">Uso:</h5>
+                        <div class="code-block">
+<code>1. Dataset → Clic derecho → "Quick Insights"
+2. Espera 15-30 segundos
+3. Revisa insights generados
+4. Fija los más relevantes a tu reporte</code>
+                        </div>
+
+                        <div class="callout callout-ai mt-3">
+                            <i class="bi bi-info-circle-fill me-2"></i>
+                            <strong>Pro Tip:</strong> Quick Insights usa más de 10 algoritmos diferentes simultáneamente para encontrar patrones.
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="video-card">
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/et_MLSL2sA8" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <p class="mt-3 text-center text-muted">
+                            <i class="bi bi-youtube text-danger me-2"></i>
+                            Tutorial oficial: Quick Insights en Power BI
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 2: Analyze Feature -->
+            <div class="row align-items-center mb-5" data-aos="fade-left">
+                <div class="col-lg-6 order-lg-2 mb-4">
+                    <div class="ai-feature-card">
+                        <h3 class="mb-4" style="color: var(--ai-cyan);">
+                            <i class="bi bi-search me-2"></i>Analyze Feature
+                        </h3>
+                        <p class="lead mb-4">Explica cambios en métricas con análisis de causa raíz automatizado usando IA.</p>
+                        
+                        <h5 class="mb-3">Capacidades:</h5>
+                        <ul class="mb-4">
+                            <li><strong>Explain the increase/decrease:</strong> Por qué cambió una métrica</li>
+                            <li><strong>Analyze where distribution differs:</strong> Diferencias en distribuciones</li>
+                            <li><strong>Find where this segment differs:</strong> Características únicas de segmentos</li>
+                        </ul>
+
+                        <h5 class="mb-3">Ejemplo de uso:</h5>
+                        <div class="code-block">
+<code><span style="color: #98c379;">// Escenario: Caída en ventas</span>
+1. Selecciona punto en gráfico de líneas
+2. Clic derecho → Analyze → Explain the decrease
+3. IA encuentra causas principales:
+   - Región West bajó 35%
+   - Categoría Furniture -40%
+   - Cliente Segmento Corporate -28%</code>
+                        </div>
+
+                        <div class="callout callout-success mt-3">
+                            <i class="bi bi-check-circle-fill me-2"></i>
+                            <strong>Caso real:</strong> Una empresa descubrió con Analyze que caída de ventas se debía a un proveedor específico que tenía retrasos.
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 order-lg-1 mb-4">
+                    <div class="video-card">
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/MNAaHw4PxzE" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <p class="mt-3 text-center text-muted">
+                            <i class="bi bi-youtube text-danger me-2"></i>
+                            Analyze Feature: Explicando cambios con IA
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 3: Q&A Natural Language -->
+            <div class="row align-items-center mb-5" data-aos="fade-right">
+                <div class="col-lg-6 mb-4">
+                    <div class="ai-feature-card">
+                        <h3 class="mb-4" style="color: var(--ai-pink);">
+                            <i class="bi bi-chat-square-text-fill me-2"></i>Q&A - Lenguaje Natural
+                        </h3>
+                        <p class="lead mb-4">Pregunta a tus datos en español y obtén visualizaciones instantáneas sin código.</p>
+                        
+                        <h5 class="mb-3">Ejemplos de preguntas:</h5>
+                        <div class="demo-container">
+                            <div style="position: relative; z-index: 1;">
+                                <input type="text" class="ai-prompt-input" placeholder="¿Cuáles son las ventas totales por región?" readonly>
+                                <input type="text" class="ai-prompt-input mt-2" placeholder="Top 5 productos por beneficio este año" readonly>
+                                <input type="text" class="ai-prompt-input mt-2" placeholder="Mostrar tendencia de ventas mes a mes" readonly>
+                                <input type="text" class="ai-prompt-input mt-2" placeholder="Comparar ventas 2024 vs 2023" readonly>
+                            </div>
+                        </div>
+
+                        <h5 class="mb-3 mt-4">Configuración:</h5>
+                        <ol>
+                            <li>Insertar → Q&A visual</li>
+                            <li>Configura sinónimos: Configuración → Enseñar Q&A</li>
+                            <li>Define términos de tu negocio</li>
+                            <li>Usuarios escriben preguntas naturalmente</li>
+                        </ol>
+
+                        <div class="callout callout-info mt-3">
+                            <i class="bi bi-mortarboard-fill me-2"></i>
+                            <strong>IA detrás:</strong> Utiliza NLP (Natural Language Processing) con modelos entrenados en millones de preguntas empresariales.
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="video-card">
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/tI4E76lRAWQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <p class="mt-3 text-center text-muted">
+                            <i class="bi bi-youtube text-danger me-2"></i>
+                            Power BI Q&A: Análisis con lenguaje natural
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 4: Smart Narratives -->
+            <div class="row align-items-center mb-5" data-aos="fade-left">
+                <div class="col-lg-6 order-lg-2 mb-4">
+                    <div class="ai-feature-card">
+                        <h3 class="mb-4" style="color: #f59e0b;">
+                            <i class="bi bi-file-text-fill me-2"></i>Narrativas Inteligentes
+                        </h3>
+                        <p class="lead mb-4">Genera resúmenes automáticos en texto que explican tus visualizaciones usando IA generativa.</p>
+                        
+                        <h5 class="mb-3">Características:</h5>
+                        <ul class="mb-4">
+                            <li>Resumen automático de KPIs principales</li>
+                            <li>Explicación de cambios significativos</li>
+                            <li>Contexto dinámico según filtros aplicados</li>
+                            <li>Personalizables con placeholders DAX</li>
+                        </ul>
+
+                        <h5 class="mb-3">Ejemplo de narrativa:</h5>
+                        <div class="code-block">
+<code><span style="color: #98c379;">/* Narrativa generada automáticamente */</span>
+
+Las ventas totales en 2024 alcanzaron <span style="color: #61afef;">$2.3M</span>, 
+representando un <span style="color: #98c379;">crecimiento del 18.5%</span> respecto 
+al año anterior.
+
+<span style="color: #e06c75;">La región Oeste lidera</span> con $847K (37% del total), 
+seguida por Este con $623K (27%).
+
+El producto <span style="color: #d19a66;">"Tech Bundle Pro"</span> fue el más 
+vendido con 1,247 unidades.</code>
+                        </div>
+
+                        <div class="callout callout-success mt-3">
+                            <i class="bi bi-stars me-2"></i>
+                            <strong>Nuevo:</strong> Con Copilot en Power BI (Preview), las narrativas son aún más contextuales y conversacionales.
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 order-lg-1 mb-4">
+                    <div class="video-card">
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/4ZMXWv7r6-k" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <p class="mt-3 text-center text-muted">
+                            <i class="bi bi-youtube text-danger me-2"></i>
+                            Smart Narratives: Explicaciones automáticas
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 5: Key Influencers -->
+            <div class="row align-items-center mb-5" data-aos="fade-right">
+                <div class="col-lg-6 mb-4">
+                    <div class="ai-feature-card">
+                        <h3 class="mb-4" style="color: #10b981;">
+                            <i class="bi bi-bullseye me-2"></i>Key Influencers AI Visual
+                        </h3>
+                        <p class="lead mb-4">Identifica qué factores impactan más tus métricas clave usando algoritmos de ML supervisado.</p>
+                        
+                        <h5 class="mb-3">¿Qué analiza?</h5>
+                        <ul class="mb-4">
+                            <li><strong>Key Influencers:</strong> Factores que aumentan/disminuyen una métrica</li>
+                            <li><strong>Top Segments:</strong> Grupos con mayor/menor valor</li>
+                        </ul>
+
+                        <h5 class="mb-3">Caso de uso:</h5>
+                        <div class="code-block">
+<code><span style="color: #98c379;">// Pregunta: ¿Qué influye en alta satisfacción?</span>
+
+<span style="color: #61afef;">Key Influencer 1:</span> Shipping Speed = "Express"
+  → 2.3x más probable tener satisfacción alta
+
+<span style="color: #61afef;">Key Influencer 2:</span> Customer Segment = "Premium"
+  → 1.8x más probable
+
+<span style="color: #61afef;">Key Influencer 3:</span> Response Time < 2 hours
+  → 1.6x más probable</code>
+                        </div>
+
+                        <div class="callout callout-ai mt-3">
+                            <i class="bi bi-cpu-fill me-2"></i>
+                            <strong>Algoritmo:</strong> Usa regresión logística y árboles de decisión para encontrar influenciadores.
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="video-card">
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/qGFHQ2txU-A" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <p class="mt-3 text-center text-muted">
+                            <i class="bi bi-youtube text-danger me-2"></i>
+                            Key Influencers: Encuentra qué impulsa tus métricas
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 6: Anomaly Detection -->
+            <div class="row align-items-center" data-aos="fade-left">
+                <div class="col-lg-6 order-lg-2 mb-4">
+                    <div class="ai-feature-card">
+                        <h3 class="mb-4" style="color: #ef4444;">
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i>Detección de Anomalías
+                        </h3>
+                        <p class="lead mb-4">Detecta automáticamente valores atípicos y comportamientos inesperados en tus datos temporales.</p>
+                        
+                        <h5 class="mb-3">Funcionalidad:</h5>
+                        <ul class="mb-4">
+                            <li>Detecta picos y caídas anormales</li>
+                            <li>Calcula rangos esperados con IA</li>
+                            <li>Alerta sobre desviaciones significativas</li>
+                            <li>Explica posibles causas</li>
+                        </ul>
+
+                        <h5 class="mb-3">Implementación:</h5>
+                        <ol>
+                            <li>Gráfico de líneas con datos temporales</li>
+                            <li>Analytics pane → Encuentra anomalías</li>
+                            <li>Configura sensibilidad (1-100)</li>
+                            <li>Revisa anomalías detectadas con explicación</li>
+                        </ol>
+
+                        <div class="callout callout-warning mt-3">
+                            <i class="bi bi-shield-exclamation me-2"></i>
+                            <strong>Caso real:</strong> Una cadena retail detectó fraude cuando anomaly detection identificó ventas 300% sobre lo esperado en una sucursal.
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 order-lg-1 mb-4">
+                    <div class="video-card">
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/Y6kfmZGEHj8" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <p class="mt-3 text-center text-muted">
+                            <i class="bi bi-youtube text-danger me-2"></i>
+                            Anomaly Detection en Power BI
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Machine Learning Integration -->
+    <section id="implementacion" class="bg-light">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Integración con Azure Machine Learning</h2>
+                <p class="text-muted mt-4 fs-5">Conecta modelos de ML personalizados a tus reportes</p>
+            </div>
+
+            <!-- Timeline -->
+            <div class="timeline">
+                <div class="timeline-item" data-aos="fade-right">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4 style="color: var(--ai-purple);">1. Crear Modelo en Azure ML</h4>
+                        <p>Entrena tu modelo de Machine Learning usando Azure Machine Learning Studio con tus datos históricos.</p>
+                        <ul>
+                            <li>Carga dataset de entrenamiento</li>
+                            <li>Selecciona algoritmo (Regression, Classification, Clustering)</li>
+                            <li>Entrena y valida el modelo</li>
+                            <li>Publica como Web Service</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-aos="fade-left">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4 style="color: var(--ai-cyan);">2. Conectar en Power BI</h4>
+                        <p>Vincula el modelo de Azure ML con tu dataset de Power BI mediante Power Query.</p>
+                        <div class="code-block mt-3">
+<code>// En Power Query
+1. Transformar datos → Azure Machine Learning
+2. Ingresa credenciales de Azure
+3. Selecciona modelo publicado
+4. Mapea columnas de entrada
+5. Aplica transformación</code>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-aos="fade-right">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4 style="color: var(--ai-pink);">3. Usar Predicciones</h4>
+                        <p>Las predicciones del modelo aparecen como columnas nuevas en tu dataset que puedes visualizar.</p>
+                        <ul>
+                            <li>Crea visualizaciones con predicciones</li>
+                            <li>Compara real vs predicho</li>
+                            <li>Analiza confianza del modelo</li>
+                            <li>Configura alertas automáticas</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-aos="fade-left">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4 style="color: #10b981;">4. Actualización Automática</h4>
+                        <p>Configura refresh automático para mantener predicciones al día con nuevos datos.</p>
+                        <div class="callout callout-success mt-3">
+                            <i class="bi bi-arrow-repeat me-2"></i>
+                            <strong>Pro Tip:</strong> Programa actualizaciones para que el modelo prediga diariamente.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Use Cases -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <h3 class="text-center mb-5" style="color: var(--ai-purple);" data-aos="fade-up">Casos de Uso de ML en Power BI</h3>
+                </div>
+                <div class="col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="ai-feature-card">
+                        <div class="ai-icon-box">
+                            <i class="bi bi-graph-up"></i>
+                        </div>
+                        <h5 class="mb-3">Predicción de Ventas</h5>
+                        <p>Predice ventas futuras basándote en históricos, estacionalidad, promociones y factores externos.</p>
+                        <div class="mt-3">
+                            <strong>Algoritmo:</strong> Time Series Forecasting<br>
+                            <strong>Precisión típica:</strong> 85-92%
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="ai-feature-card">
+                        <div class="ai-icon-box">
+                            <i class="bi bi-people-fill"></i>
+                        </div>
+                        <h5 class="mb-3">Churn Prediction</h5>
+                        <p>Identifica clientes en riesgo de abandono antes de que se vayan, permitiendo retención proactiva.</p>
+                        <div class="mt-3">
+                            <strong>Algoritmo:</strong> Classification (Random Forest)<br>
+                            <strong>Precisión típica:</strong> 78-88%
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="ai-feature-card">
+                        <div class="ai-icon-box">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <h5 class="mb-3">Detección de Fraude</h5>
+                        <p>Detecta transacciones sospechosas en tiempo real analizando patrones de comportamiento anómalos.</p>
+                        <div class="mt-3">
+                            <strong>Algoritmo:</strong> Anomaly Detection<br>
+                            <strong>Precisión típica:</strong> 95-99%
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="ai-feature-card">
+                        <div class="ai-icon-box">
+                            <i class="bi bi-tag-fill"></i>
+                        </div>
+                        <h5 class="mb-3">Segmentación Clientes</h5>
+                        <p>Agrupa clientes automáticamente en segmentos según comportamiento de compra y características.</p>
+                        <div class="mt-3">
+                            <strong>Algoritmo:</strong> K-Means Clustering<br>
+                            <strong>Segmentos típicos:</strong> 4-8 grupos
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="500">
+                    <div class="ai-feature-card">
+                        <div class="ai-icon-box">
+                            <i class="bi bi-chat-quote-fill"></i>
+                        </div>
+                        <h5 class="mb-3">Análisis de Sentimiento</h5>
+                        <p>Analiza opiniones de clientes en redes sociales y reseñas para medir sentimiento (positivo/negativo).</p>
+                        <div class="mt-3">
+                            <strong>Algoritmo:</strong> NLP Sentiment Analysis<br>
+                            <strong>Precisión típica:</strong> 82-91%
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="600">
+                    <div class="ai-feature-card">
+                        <div class="ai-icon-box">
+                            <i class="bi bi-currency-dollar"></i>
+                        </div>
+                        <h5 class="mb-3">Precio Óptimo</h5>
+                        <p>Determina el precio ideal de productos maximizando revenue según elasticidad de demanda.</p>
+                        <div class="mt-3">
+                            <strong>Algoritmo:</strong> Regression + Optimization<br>
+                            <strong>Mejora típica:</strong> +12-25% revenue
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Tutorial Azure ML -->
+            <div class="row mt-5">
+                <div class="col-lg-8 mx-auto" data-aos="fade-up">
+                    <div class="video-card">
+                        <h4 class="text-center mb-4">Tutorial Completo: Azure ML + Power BI</h4>
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/nWJ7Ui14sJU" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <p class="mt-3 text-center text-muted">
+                            <i class="bi bi-youtube text-danger me-2"></i>
+                            Integración completa Azure ML con Power BI
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section id="comparacion">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">IA en Power BI vs Herramientas Tradicionales</h2>
+                <p class="text-muted mt-4 fs-5">¿Por qué usar IA en tu análisis de datos?</p>
+            </div>
+
+            <div class="table-responsive" data-aos="fade-up">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Característica</th>
+                            <th>Análisis Tradicional</th>
+                            <th>Power BI con IA</th>
+                            <th>Ventaja</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Velocidad de Análisis</strong></td>
+                            <td>Horas/Días de trabajo manual</td>
+                            <td>Segundos/Minutos automático</td>
+                            <td><span class="badge" style="background: var(--gradient-ai);">10-100x más rápido</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Detección de Patrones</strong></td>
+                            <td>Limitado a hipótesis previas</td>
+                            <td>Descubrimiento automático de patrones ocultos</td>
+                            <td><span class="badge" style="background: var(--gradient-ai);">+50% insights</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Precisión Predictiva</strong></td>
+                            <td>Estimaciones basadas en experiencia</td>
+                            <td>Predicciones basadas en ML (85-95% precisión)</td>
+                            <td><span class="badge" style="background: var(--gradient-ai);">+40% precisión</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Escalabilidad</strong></td>
+                            <td>Limitada por tiempo del analista</td>
+                            <td>Analiza millones de filas instantáneamente</td>
+                            <td><span class="badge" style="background: var(--gradient-ai);">Ilimitada</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Democratización</strong></td>
+                            <td>Requiere expertos en análisis</td>
+                            <td>Usuarios de negocio con Q&A natural</td>
+                            <td><span class="badge" style="background: var(--gradient-ai);">Acceso universal</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Actualización</strong></td>
+                            <td>Manual y periódica</td>
+                            <td>Automática en tiempo real</td>
+                            <td><span class="badge" style="background: var(--gradient-ai);">Siempre actualizado</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Costo</strong></td>
+                            <td>Alto (tiempo de analistas senior)</td>
+                            <td>Bajo (automatizado con licencia Power BI)</td>
+                            <td><span class="badge" style="background: var(--gradient-ai);">-60% costo</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="row mt-5">
+                <div class="col-lg-10 mx-auto">
+                    <div class="callout callout-ai" data-aos="fade-up">
+                        <h5><i class="bi bi-graph-up-arrow me-2"></i>ROI de IA en Business Intelligence</h5>
+                        <p>Según Gartner, las organizaciones que adoptan IA en BI experimentan:</p>
+                        <ul class="mb-0">
+                            <li><strong>200-300% ROI</strong> en el primer año de implementación</li>
+                            <li><strong>65% reducción</strong> en tiempo de generación de reportes</li>
+                            <li><strong>80% mejora</strong> en precisión de forecasting</li>
+                            <li><strong>45% aumento</strong> en adopción de herramientas BI por usuarios finales</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources -->
+    <section id="recursos" class="bg-light">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Recursos Adicionales</h2>
+                <p class="text-muted mt-4 fs-5">Expande tu conocimiento en IA y Power BI</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
+                    <a href="https://learn.microsoft.com/en-us/power-bi/transform-model/dataflows/dataflows-machine-learning-integration" target="_blank" class="resource-link">
+                        <div class="resource-icon">
+                            <i class="bi bi-book-fill"></i>
+                        </div>
+                        <div>
+                            <h5 class="mb-2">Microsoft Learn: ML en Power BI</h5>
+                            <p class="mb-0 text-muted">Documentación oficial completa sobre integración de Machine Learning</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="100">
+                    <a href="https://powerbi.microsoft.com/en-us/blog/tag/artificial-intelligence/" target="_blank" class="resource-link">
+                        <div class="resource-icon">
+                            <i class="bi bi-newspaper"></i>
+                        </div>
+                        <div>
+                            <h5 class="mb-2">Power BI Blog - AI Updates</h5>
+                            <p class="mb-0 text-muted">Últimas novedades y casos de uso de IA en Power BI</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
+                    <a href="https://azure.microsoft.com/en-us/products/machine-learning/" target="_blank" class="resource-link">
+                        <div class="resource-icon">
+                            <i class="bi bi-cloud-fill"></i>
+                        </div>
+                        <div>
+                            <h5 class="mb-2">Azure Machine Learning</h5>
+                            <p class="mb-0 text-muted">Plataforma para entrenar y desplegar modelos de ML</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+                    <a href="https://www.youtube.com/c/MicrosoftPowerBI" target="_blank" class="resource-link">
+                        <div class="resource-icon">
+                            <i class="bi bi-youtube"></i>
+                        </div>
+                        <div>
+                            <h5 class="mb-2">Canal Oficial Power BI</h5>
+                            <p class="mb-0 text-muted">Tutoriales en video sobre características de IA</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-lg-6" data-aos="fade-right" data-aos-delay="300">
+                    <a href="https://community.powerbi.com/" target="_blank" class="resource-link">
+                        <div class="resource-icon">
+                            <i class="bi bi-people-fill"></i>
+                        </div>
+                        <div>
+                            <h5 class="mb-2">Power BI Community</h5>
+                            <p class="mb-0 text-muted">Foro activo con expertos y casos de uso reales</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
+                    <a href="https://www.kaggle.com/datasets" target="_blank" class="resource-link">
+                        <div class="resource-icon">
+                            <i class="bi bi-database-fill"></i>
+                        </div>
+                        <div>
+                            <h5 class="mb-2">Kaggle Datasets</h5>
+                            <p class="mb-0 text-muted">Miles de datasets para practicar ML en Power BI</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Additional Videos -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <h3 class="text-center mb-5" style="color: var(--ai-purple);" data-aos="fade-up">Tutoriales Recomendados</h3>
+                </div>
+                <div class="col-lg-6 mb-4" data-aos="fade-up">
+                    <div class="video-card">
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/qGFHQ2txU-A" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <h5 class="mt-3">Key Influencers Visual Explicado</h5>
+                        <p class="text-muted">Análisis profundo de factores que impactan tus métricas</p>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="video-card">
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/yyEHHosPHvo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <h5 class="mt-3">Power BI + Python para ML</h5>
+                        <p class="text-muted">Integra scripts Python para análisis avanzado con scikit-learn</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz -->
+    <section id="quiz">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Autoevaluación Final</h2>
+                <p class="text-muted mt-4 fs-5">Evalúa tu dominio de IA en Power BI</p>
+            </div>
+            
+            <div class="quiz-container">
+                <div id="quiz-questions">
+                    <!-- Generado dinámicamente por JS -->
+                </div>
+                <div id="quiz-result" style="display: none;"></div>
+                <div class="text-center mt-4">
+                    <button id="submit-quiz" class="btn btn-quiz btn-lg">
+                        <i class="bi bi-check-circle me-2"></i>Verificar Respuestas
+                    </button>
+                    <button id="restart-quiz" class="btn btn-quiz btn-lg" style="display: none;">
+                        <i class="bi bi-arrow-clockwise me-2"></i>Reintentar Quiz
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <h5 class="mb-3">Unidad 5: Power BI e Inteligencia Artificial</h5>
+                    <p>Curso Avanzado de Business Intelligence</p>
+                    <p class="mb-2"><strong>Instructor:</strong> Johan Tapia PhD.</p>
+                    <a href="https://www.linkedin.com/in/johan-tapia-192183281/" target="_blank" class="linkedin-badge">
+                        <i class="bi bi-linkedin"></i>
+                        Conectar en LinkedIn
+                    </a>
+                </div>
+                <div class="col-md-6 text-md-end mb-4">
+                    <h5 class="mb-3">Enlaces Rápidos</h5>
+                    <p>
+                        <a href="#home">Inicio</a><br>
+                        <a href="https://powerbi.microsoft.com" target="_blank">Power BI Official</a><br>
+                        <a href="https://azure.microsoft.com/en-us/products/machine-learning/" target="_blank">Azure ML</a><br>
+                        <a href="https://learn.microsoft.com/en-us/power-bi/" target="_blank">Microsoft Learn</a>
+                    </p>
+                </div>
+            </div>
+            <hr style="border-color: rgba(255,255,255,0.2); margin: 2rem 0;">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2025 Johan Tapia PhD. - Todos los derechos reservados | Powered by AI ✨</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <div class="back-to-top" id="backToTop">
+        <i class="bi bi-arrow-up"></i>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        // Generate floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // Animated counter
+        function animateCounter(element) {
+            const target = parseInt(element.getAttribute('data-target'));
+            const duration = 2000;
+            const increment = target / (duration / 16);
+            let current = 0;
+            
+            const updateCounter = () => {
+                current += increment;
+                if (current < target) {
+                    element.textContent = Math.floor(current);
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    element.textContent = target;
+                }
+            };
+            updateCounter();
+        }
+
+        // Trigger counters on scroll
+        const counters = document.querySelectorAll('.stat-number');
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px'
+        };
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && entry.target.textContent === '0') {
+                    animateCounter(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        counters.forEach(counter => counterObserver.observe(counter));
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Back to top button
+        const backToTopBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    const navbarCollapse = document.querySelector('.navbar-collapse');
+                    if (navbarCollapse.classList.contains('show')) {
+                        navbarCollapse.classList.remove('show');
+                    }
+                }
+            });
+        });
+
+        // Quiz
+        const quizData = [
+            {
+                question: "¿Qué característica de Power BI usa IA para descubrir patrones ocultos automáticamente?",
+                options: [
+                    "Power Query",
+                    "Quick Insights",
+                    "Data Refresh",
+                    "Custom Visuals"
+                ],
+                correct: 1
+            },
+            {
+                question: "¿Qué visual de Power BI identifica los factores que más impactan una métrica?",
+                options: [
+                    "Scatter Chart",
+                    "Key Influencers",
+                    "Waterfall Chart",
+                    "Ribbon Chart"
+                ],
+                correct: 1
+            },
+            {
+                question: "¿Qué permite hacer la característica Q&A en Power BI?",
+                options: [
+                    "Crear medidas DAX automáticamente",
+                    "Consultar datos usando lenguaje natural",
+                    "Publicar informes en la web",
+                    "Conectar a bases de datos"
+                ],
+                correct: 1
+            },
+            {
+                question: "¿Con qué servicio de Azure se integra Power BI para usar modelos de ML personalizados?",
+                options: [
+                    "Azure Storage",
+                    "Azure DevOps",
+                    "Azure Machine Learning",
+                    "Azure Active Directory"
+                ],
+                correct: 2
+            },
+            {
+                question: "¿Qué hace la característica 'Analyze' cuando explicas un aumento/disminución?",
+                options: [
+                    "Crea un nuevo dataset",
+                    "Identifica automáticamente causas del cambio usando IA",
+                    "Exporta datos a Excel",
+                    "Modifica el modelo de datos"
+                ],
+                correct: 1
+            },
+            {
+                question: "¿Qué tipo de algoritmo usa típicamente 'Anomaly Detection' en Power BI?",
+                options: [
+                    "Clustering",
+                    "Regression",
+                    "Time Series Analysis con ML",
+                    "Classification"
+                ],
+                correct: 2
+            },
+            {
+                question: "¿Qué ventaja principal ofrece las Smart Narratives?",
+                options: [
+                    "Mejoran el rendimiento de las consultas",
+                    "Generan resúmenes automáticos en texto de tus datos",
+                    "Aumentan la seguridad de los informes",
+                    "Permiten crear medidas complejas"
+                ],
+                correct: 1
+            },
+            {
+                question: "¿Cuál NO es un caso de uso típico de ML en Power BI?",
+                options: [
+                    "Predicción de ventas futuras",
+                    "Detección de fraude",
+                    "Diseño gráfico de logos",
+                    "Segmentación de clientes"
+                ],
+                correct: 2
+            },
+            {
+                question: "¿Qué precisión típica se puede esperar de modelos predictivos bien entrenados en BI?",
+                options: [
+                    "40-50%",
+                    "60-70%",
+                    "85-95%",
+                    "100%"
+                ],
+                correct: 2
+            },
+            {
+                question: "¿Qué tecnología de IA permite analizar sentimientos en opiniones de clientes?",
+                options: [
+                    "Computer Vision",
+                    "Natural Language Processing (NLP)",
+                    "Reinforcement Learning",
+                    "Genetic Algorithms"
+                ],
+                correct: 1
+            }
+        ];
+
+        let userAnswers = [];
+        let quizSubmitted = false;
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-questions');
+            container.innerHTML = '';
+            userAnswers = [];
+            quizSubmitted = false;
+
+            quizData.forEach((q, qIndex) => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.id = `question-${qIndex}`;
+
+                let html = `
+                    <div class="question-text">
+                        <span class="badge" style="background: var(--gradient-ai); color: white; padding: 0.5rem 1rem; border-radius: 20px;">Pregunta ${qIndex + 1}</span>
+                        <div class="mt-3">${q.question}</div>
+                    </div>
+                `;
+
+                q.options.forEach((option, oIndex) => {
+                    html += `
+                        <div class="option" data-question="${qIndex}" data-option="${oIndex}">
+                            <i class="bi bi-circle"></i>
+                            <span>${option}</span>
+                        </div>
+                    `;
+                });
+
+                card.innerHTML = html;
+                container.appendChild(card);
+            });
+
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.addEventListener('click', handleOptionClick);
+            });
+        }
+
+        function handleOptionClick(e) {
+            if (quizSubmitted) return;
+
+            const qIndex = parseInt(e.currentTarget.dataset.question);
+            const oIndex = parseInt(e.currentTarget.dataset.option);
+
+            document.querySelectorAll(`.option[data-question="${qIndex}"]`).forEach(opt => {
+                opt.classList.remove('selected');
+                opt.querySelector('i').className = 'bi bi-circle';
+            });
+
+            e.currentTarget.classList.add('selected');
+            e.currentTarget.querySelector('i').className = 'bi bi-check-circle-fill';
+
+            userAnswers[qIndex] = oIndex;
+        }
+
+        function checkAnswers() {
+            if (userAnswers.length !== quizData.length) {
+                alert('⚠️ Responde todas las preguntas antes de verificar.');
+                return;
+            }
+
+            quizSubmitted = true;
+            let correct = 0;
+
+            quizData.forEach((q, qIndex) => {
+                const card = document.getElementById(`question-${qIndex}`);
+                const options = card.querySelectorAll('.option');
+                const userAns = userAnswers[qIndex];
+                const correctAns = q.correct;
+
+                options.forEach(opt => opt.classList.add('disabled'));
+
+                options[correctAns].classList.add('correct');
+                options[correctAns].querySelector('i').className = 'bi bi-check-circle-fill';
+
+                if (userAns !== correctAns) {
+                    options[userAns].classList.add('incorrect');
+                    options[userAns].querySelector('i').className = 'bi bi-x-circle-fill';
+                    card.classList.add('incorrect');
+                } else {
+                    correct++;
+                    card.classList.add('correct');
+                }
+            });
+
+            const percentage = (correct / quizData.length) * 100;
+            const resultDiv = document.getElementById('quiz-result');
+            resultDiv.style.display = 'block';
+            
+            let message = '';
+            let emoji = '';
+            if (percentage === 100) {
+                message = '¡Perfecto! Eres un experto en IA y Power BI';
+                emoji = '🏆';
+            } else if (percentage >= 80) {
+                message = '¡Excelente! Dominas muy bien los conceptos de IA';
+                emoji = '🌟';
+            } else if (percentage >= 60) {
+                message = 'Buen trabajo. Revisa algunos temas de IA';
+                emoji = '👍';
+            } else {
+                message = 'Necesitas repasar las características de IA en Power BI';
+                emoji = '📚';
+            }
+
+            resultDiv.innerHTML = `
+                <div class="quiz-score">
+                    <div style="font-size: 5rem; margin-bottom: 1rem;">${emoji}</div>
+                    <div style="font-size: 2rem;">Puntaje: ${correct} de ${quizData.length}</div>
+                    <div style="font-size: 3rem; margin: 1rem 0;">${percentage.toFixed(0)}%</div>
+                    <div style="font-size: 1.3rem; opacity: 0.95;">${message}</div>
+                </div>
+            `;
+
+            document.getElementById('submit-quiz').style.display = 'none';
+            document.getElementById('restart-quiz').style.display = 'inline-block';
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function restartQuiz() {
+            renderQuiz();
+            document.getElementById('quiz-result').style.display = 'none';
+            document.getElementById('submit-quiz').style.display = 'inline-block';
+            document.getElementById('restart-quiz').style.display = 'none';
+            document.getElementById('quiz-questions').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        document.getElementById('submit-quiz').addEventListener('click', checkAnswers);
+        document.getElementById('restart-quiz').addEventListener('click', restartQuiz);
+
+        // Initialize quiz
+        document.addEventListener('DOMContentLoaded', renderQuiz);
+    </script>
+</body>
+</html>
